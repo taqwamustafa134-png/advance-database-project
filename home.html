@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Morning Brew | Premium Coffee</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Morning <span>Brew</span></div>
+        <nav id="nav-menu">
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="menu.html">Menu</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html" class="cart-link">Cart <span id="cart-count">0</span></a>
+            <a href="admin.html">Admin</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content" data-aos="zoom-out">
+            <span class="hero-subtitle">Est. 2025</span>
+            <h1>Crafted with <br><span class="highlight">Passion & Beans</span></h1>
+            <p>Experience the cozy atmosphere and the rich aroma of our signature house blends.</p>
+            <div class="hero-btns">
+                <a href="menu.html" class="btn-gold">Order Now</a>
+                <a href="#explore" class="btn-outline">Explore More</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="explore" class="features">
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="100">
+            <div class="icon">🌿</div>
+            <h3>Organic Beans</h3>
+            <p>100% ethically sourced Arabica beans from sustainable farms.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="200">
+            <div class="icon">🔥</div>
+            <h3>Expert Roasting</h3>
+            <p>Small-batch roasted daily to ensure maximum aroma and flavor.</p>
+        </div>
+        <div class="feature-card" data-aos="fade-up" data-aos-delay="300">
+            <div class="icon">🚚</div>
+            <h3>Fast Delivery</h3>
+            <p>Get your favorite brew delivered to your doorstep in minutes.</p>
+        </div>
+    </section>
+
+    <section class="quote-section" data-aos="zoom-in">
+        <h2>"Life begins after coffee."</h2>
+    </section>
+
+  <footer class="slim-footer">
+        <div class="footer-container">
+            <p>&copy; 2025 <span class="gold-text">Morning Brew</span>. Shop & Sip ☕</p>
+        
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        // Initialize Animations
+        AOS.init({ duration: 1000, once: true });
+
+        // SHOW ADMIN ONLY IF LOGGED IN
+        const userEmail = localStorage.getItem("userEmail");
+        const adminItem = document.getElementById("admin-nav-item");
+        if (userEmail === "admin@coffee.com" && adminItem) {
+            adminItem.style.display = "inline-block";
+        }
+
+        // Update Cart Counter
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        document.getElementById('cart-count').innerText = cart.length;
+    </script>
+</body>
+</html>

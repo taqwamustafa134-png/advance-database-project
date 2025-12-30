@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Menu | Morning Brew</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+    <style>
+        /* Toast Notification */
+        #toast {
+            visibility: hidden;
+            min-width: 280px;
+            background-color: #2D1E17;
+            color: #fff;
+            text-align: center;
+            border-radius: 12px;
+            padding: 16px;
+            position: fixed;
+            z-index: 4000;
+            right: 30px;
+            bottom: 30px;
+            font-size: 14px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            border-left: 6px solid #d4af37;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        #toast.show { visibility: visible; opacity: 1; transform: translateY(0); }
+
+        /* Modal Styles */
+        .modal {
+            display: none; 
+            position: fixed; 
+            z-index: 3000; 
+            left: 0; top: 0;
+            width: 100%; height: 100%;
+            background-color: rgba(45, 30, 23, 0.8);
+            backdrop-filter: blur(5px);
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content {
+            background-color: white;
+            border-radius: 25px;
+            width: 90%;
+            max-width: 800px;
+            display: flex;
+            overflow: hidden;
+            position: relative;
+            animation: modalIn 0.4s ease-out;
+        }
+        @keyframes modalIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+        .modal-left { flex: 1; min-height: 400px; background: #f3f3f3; }
+        .modal-left img { width: 100%; height: 100%; object-fit: cover; }
+
+        .modal-right { flex: 1; padding: 40px; display: flex; flex-direction: column; justify-content: center; }
+        .close-modal {
+            position: absolute; top: 20px; right: 25px;
+            font-size: 30px; cursor: pointer; color: #888; z-index: 10;
+        }
+        .modal-btn {
+            background: #d4af37; color: white; border: none;
+            padding: 15px 30px; border-radius: 50px; font-weight: 600;
+            margin-top: 20px; cursor: pointer; transition: 0.3s;
+        }
+        .modal-btn:hover { background: #2D1E17; }
+        
+        /* Image fix for grid */
+        .menu-img-container {
+            width: 100%;
+            height: 200px;
+            overflow: hidden;
+            background: #eee;
+        }
+        .menu-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: 0.5s;
+        }
+        .menu-card:hover .menu-img-container img { transform: scale(1.1); }
+
+        #cart-count { 
+            background: #d4af37;
+            color: white;
+            padding: 2px 8px;
+            border-radius: 50px;
+            font-size: 0.7rem;
+            margin-left: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .modal-content { flex-direction: column; width: 95%; height: 80vh; overflow-y: auto; }
+            .modal-left { min-height: 250px; }
+        }
+    </style>
+</head>
+<body class="menu-page">
+
+    <header class="navbar">
+        <div class="logo">Morning <span>Brew</span></div>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="menu.html" class="active">Menu</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html" class="cart-btn">Cart <span id="cart-count">0</span></a>
+                <a href="admin.html">Admin</a>
+        </nav>
+    </header>
+
+    <section class="page-banner">
+        <div class="banner-content" data-aos="fade-up">
+            <h1>Our <span class="accent">Menu</span></h1>
+            <p>Handcrafted beverages and freshly baked treats.</p>
+        </div>
+    </section>
+
+    <section class="menu-container">
+        <div class="menu-filter" data-aos="fade-in">
+            <button class="filter-btn active" onclick="filterMenu('all')">All</button>
+            <button class="filter-btn" onclick="filterMenu('coffee')">Coffee</button>
+            <button class="filter-btn" onclick="filterMenu('tea')">Tea</button>
+            <button class="filter-btn" onclick="filterMenu('pastry')">Pastries</button>
+        </div>
+        <div class="menu-grid" id="menu-grid"></div>
+    </section>
+
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-left" id="modal-img-container">
+                </div>
+            <div class="modal-right">
+                <p id="modal-category" class="category" style="margin-bottom: 5px;"></p>
+                <h2 id="modal-name" style="font-family: 'Playfair Display', serif; margin-bottom: 15px;"></h2>
+                <p id="modal-desc" style="color: #666; font-size: 0.9rem; line-height: 1.6; margin-bottom: 20px;"></p>
+                <h3 id="modal-price" style="color: #2D1E17;"></h3>
+                <button id="modal-add-btn" class="modal-btn">Add to Cart ☕</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast">Item added to your cart! ☕</div>
+
+   <footer class="slim-footer">
+        <div class="footer-container">
+            <p>&copy; 2025 <span class="gold-text">Morning Brew</span>. Shop & Sip ☕</p>
+        
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        const menuItems = [
+            { id: 1, name: "Caramel Macchiato", price: 5.50, category: "coffee", img: "https://images.immediate.co.uk/production/volatile/sites/30/2023/06/Caramel-macchiato-03873ef.jpg?quality=90&resize=708,643", desc: "Freshly steamed milk with vanilla-flavored syrup marked with espresso and topped with a caramel drizzle." },
+            { id: 4, name: "Espresso Doppio", price: 3.00, category: "coffee", img: "https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?q=80&w=500", desc: "Two shots of our signature espresso roast—smooth, sweet, and intense." },
+            { id: 7, name: "Vanilla Bean Latte", price: 5.25, category: "coffee", img: "https://assets.surlatable.com/m/2ee217309ac4f8ba/72_dpi_webp-REC-506950_VanillaLatte-jpg", desc: "A rich espresso-based drink made with Madagascar vanilla beans and velvety micro-foam." },
+            { id: 8, name: "Hazelnut Flat White", price: 4.75, category: "coffee", img: "https://www.refreshmentsystems.co.uk/app/uploads/2019/04/shutterstock_521711431-e1555403527927-1300x700.jpg", desc: "Smooth ristretto shots of espresso with steamed milk and a hint of roasted hazelnut." },
+            { id: 9, name: "Cold Brew Nitro", price: 6.00, category: "coffee", img: "https://thumbs.dreamstime.com/b/cold-brew-coffee-glass-ice-marble-stand-light-concrete-background-beans-spoon-trendy-summer-craft-refreshing-390559840.jpg", desc: "Our slow-steeped cold brew infused with nitrogen for a naturally sweet, velvety head." },
+            { id: 2, name: "Iced Matcha Latte", price: 6.00, category: "tea", img: "https://images.unsplash.com/photo-1515823064-d6e0c04616a7?q=80&w=500", desc: "Smooth and creamy matcha sweetened just right and served over ice with fresh milk." },
+            { id: 5, name: "Chai Tea Latte", price: 5.00, category: "tea", img: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?q=80&w=500", desc: "Black tea infused with cinnamon, clove and other warming spices is combined with steamed milk." },
+            { id: 10, name: "Peach Green Tea", price: 4.50, category: "tea", img: "https://thehealthfulideas.com/wp-content/uploads/2021/08/Iced-Peach-Green-Tea-Lemonade-13.jpg", desc: "Refreshing green tea shaken with peach nectar and a hint of mint." },
+            { id: 11, name: "Rose Hibiscus", price: 4.25, category: "tea", img: "https://virsapure.com.pk/cdn/shop/files/Hibiscus-Tea-2048x1365.webp?v=1754938694&width=1500", desc: "A caffeine-free herbal tea with bright floral notes and a tart, refreshing finish." },
+            { id: 12, name: "Earl Grey Royal", price: 3.50, category: "tea", img: "https://weeteacompany.com/wp-content/uploads/2024/11/Vanilla-Earl-Grey-Tea.webp", desc: "Premium black tea scented with oil of bergamot and garnished with lavender." },
+            { id: 3, name: "Butter Croissant", price: 3.50, category: "pastry", img: "https://www.cookwithkushi.com/wp-content/uploads/2021/09/IMG_0243l.jpg", desc: "A traditional golden, flaky, and buttery pastry baked fresh every morning in our kitchen." },
+            { id: 6, name: "Blueberry Muffin", price: 4.00, category: "pastry", img: "https://images.unsplash.com/photo-1558401391-7899b4bd5bbf?q=80&w=500", desc: "A moist and tender muffin bursting with fresh blueberries and topped with a sugar crunch." },
+            { id: 13, name: "Pain au Chocolat", price: 4.25, category: "pastry", img: "https://images.immediate.co.uk/production/volatile/sites/30/2024/06/PainAuChoc-0ff983a.jpg", desc: "Flaky puff pastry wrapped around two sticks of rich, semi-sweet dark chocolate." },
+            { id: 14, name: "Red Velvet Cookie", price: 2.75, category: "pastry", img: "https://bakingamoment.com/wp-content/uploads/2023/12/IMG_0082-red-velvet-chocolate-chip-cookies.jpg", desc: "Soft-baked cookie with cocoa and white chocolate chunks." },
+            { id: 15, name: "Almond Danish", price: 4.50, category: "pastry", img: "https://maegankaybakes.com/wp-content/uploads/2024/07/image.jpeg", desc: "Delicate pastry filled with sweet almond cream and topped with toasted slivered almonds." },
+            { id: 16, name: "Lemon Glazed Cake", price: 5.00, category: "pastry", img: "https://www.recipetineats.com/tachyon/2018/03/Lemon-Yoghurt-Cake_1.jpg", desc: "A dense, moist lemon pound cake finished with a sweet citrus glaze." }
+        ];
+
+        function displayMenu(items) {
+            const grid = document.getElementById('menu-grid');
+            grid.innerHTML = items.map(item => `
+                <div class="menu-card" data-aos="zoom-in" onclick="openDetails(${item.id})">
+                    <div class="menu-img-container">
+                        <img src="${item.img}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/500x500?text=Coffee+Loading...'">
+                    </div>
+                    <div class="menu-info">
+                        <h3>${item.name}</h3>
+                        <p class="category">${item.category.toUpperCase()}</p>
+                        <div class="menu-footer">
+                            <span class="price">$${item.price.toFixed(2)}</span>
+                            <button class="add-btn" onclick="event.stopPropagation(); addToCart(${item.id})">+</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openDetails(id) {
+            const item = menuItems.find(i => i.id === id);
+            const container = document.getElementById('modal-img-container');
+            container.innerHTML = `<img src="${item.img}" alt="${item.name}">`;
+            
+            document.getElementById('modal-name').innerText = item.name;
+            document.getElementById('modal-category').innerText = item.category.toUpperCase();
+            document.getElementById('modal-price').innerText = `$${item.price.toFixed(2)}`;
+            document.getElementById('modal-desc').innerText = item.desc;
+            
+            document.getElementById('modal-add-btn').onclick = function() {
+                addToCart(item.id);
+                closeModal();
+            };
+            document.getElementById('productModal').style.display = 'flex';
+        }
+
+        function closeModal() { document.getElementById('productModal').style.display = 'none'; }
+
+        function updateCartBadge() {
+            const cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const badge = document.getElementById('cart-count');
+            if(badge) badge.innerText = cart.length;
+        }
+
+        function addToCart(id) {
+            let cart = JSON.parse(localStorage.getItem('cart')) || [];
+            const item = menuItems.find(i => i.id === id);
+            cart.push(item);
+            localStorage.setItem('cart', JSON.stringify(cart));
+            updateCartBadge();
+            showToast(`✨ ${item.name} added to cart!`);
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById("toast");
+            toast.innerText = msg;
+            toast.classList.add("show");
+            setTimeout(() => toast.classList.remove("show"), 3000);
+        }
+
+        function filterMenu(category) {
+            const btns = document.querySelectorAll('.filter-btn');
+            btns.forEach(btn => btn.classList.remove('active'));
+            if(event) event.target.classList.add('active');
+            const filtered = category === 'all' ? menuItems : menuItems.filter(i => i.category === category);
+            displayMenu(filtered);
+        }
+
+        window.onload = function() {
+            displayMenu(menuItems);
+            updateCartBadge();
+        };
+
+        window.onclick = function(e) {
+            if (e.target == document.getElementById('productModal')) closeModal();
+        }
+    </script>
+</body>
+</html>

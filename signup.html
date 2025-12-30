@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Join the Club | Morning Brew</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        /* Professional Success Overlay */
+        .success-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: rgba(45, 30, 23, 0.85);
+            backdrop-filter: blur(10px);
+            z-index: 9999;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .success-card {
+            background: white;
+            padding: 50px;
+            border-radius: 30px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            from { transform: scale(0.8); opacity: 0; }
+            to { transform: scale(1); opacity: 1; }
+        }
+
+        .success-icon {
+            width: 80px; height: 80px;
+            background: #d4af37;
+            color: white;
+            font-size: 40px;
+            line-height: 80px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            display: block;
+        }
+
+        .loading-bar-container {
+            height: 4px;
+            width: 100%;
+            background: #eee;
+            margin-top: 25px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .loading-bar-fill {
+            height: 100%;
+            width: 0;
+            background: #d4af37;
+            animation: fillProgress 3s linear forwards;
+        }
+
+        @keyframes fillProgress {
+            to { width: 100%; }
+        }
+
+        button:hover {
+            background: #d4af37 !important;
+            transform: scale(1.02);
+        }
+        
+        input:focus {
+            border-color: #d4af37 !important;
+            box-shadow: 0 0 5px rgba(212, 175, 55, 0.2);
+        }
+    </style>
+</head>
+<body style="background: url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?q=80&w=2000') center/cover no-repeat; height: 100vh; display: flex; align-items: center; justify-content: center; font-family: 'Poppins', sans-serif; overflow: hidden; margin: 0;">
+
+    <div style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(45, 30, 23, 0.7); z-index: 1;"></div>
+
+    <div id="successModal" class="success-overlay">
+        <div class="success-card">
+            <div class="success-icon">✓</div>
+            <h2 style="font-family: 'Playfair Display', serif; color: #2D1E17;">Welcome!</h2>
+            <p style="color: #666; font-size: 0.9rem;">Your account is ready. Redirecting you to the login lounge...</p>
+            <div class="loading-bar-container">
+                <div class="loading-bar-fill"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="signup-card" style="position: relative; z-index: 2; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(15px); padding: 40px; border-radius: 30px; width: 90%; max-width: 450px; box-shadow: 0 25px 50px rgba(0,0,0,0.4); text-align: center;">
+        
+        <h2 style="font-family: 'Playfair Display', serif; font-size: 2.2rem; color: #2D1E17; margin-bottom: 8px;">Create <span style="color: #d4af37;">Account</span></h2>
+        <p style="color: #666; font-size: 0.85rem; margin-bottom: 25px;">Join our community for exclusive brews and rewards.</p>
+
+        <form id="signup-form">
+            <div style="display: flex; gap: 15px; margin-bottom: 15px;">
+                <div style="flex: 1; text-align: left;">
+                    <label style="font-size: 0.7rem; font-weight: 600; color: #2D1E17; letter-spacing: 1px;">FIRST NAME</label>
+                    <input type="text" id="fname" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-top: 5px; outline: none; box-sizing: border-box;">
+                </div>
+                <div style="flex: 1; text-align: left;">
+                    <label style="font-size: 0.7rem; font-weight: 600; color: #2D1E17; letter-spacing: 1px;">LAST NAME</label>
+                    <input type="text" id="lname" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-top: 5px; outline: none; box-sizing: border-box;">
+                </div>
+            </div>
+
+            <div style="margin-bottom: 15px; text-align: left;">
+                <label style="font-size: 0.7rem; font-weight: 600; color: #2D1E17; letter-spacing: 1px;">EMAIL ADDRESS</label>
+                <input type="email" id="signup-email" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-top: 5px; outline: none; box-sizing: border-box;">
+            </div>
+
+            <div style="margin-bottom: 20px; text-align: left;">
+                <label style="font-size: 0.7rem; font-weight: 600; color: #2D1E17; letter-spacing: 1px;">PASSWORD</label>
+                <input type="password" id="signup-password" required style="width: 100%; padding: 10px; border: 1px solid #ddd; border-radius: 8px; margin-top: 5px; outline: none; box-sizing: border-box;">
+                <p style="font-size: 0.65rem; color: #999; margin-top: 5px;">Must be at least 8 characters.</p>
+            </div>
+
+            <button type="submit" style="width: 100%; background: #2D1E17; color: white; padding: 15px; border: none; border-radius: 50px; font-weight: 600; cursor: pointer; transition: 0.3s; letter-spacing: 1px;">
+                CREATE ACCOUNT
+            </button>
+        </form>
+
+        <div style="margin-top: 25px; font-size: 0.85rem; color: #666;">
+            Already a member? <a href="login.html" style="color: #d4af37; font-weight: 600; text-decoration: none;">Sign In</a>
+        </div>
+    </div>
+
+<script>
+    document.getElementById('signup-form').addEventListener('submit', async function(e) {
+        e.preventDefault();
+        
+        // 1. Gather data from inputs
+        const fname = document.getElementById('fname').value;
+        const lname = document.getElementById('lname').value;
+        const email = document.getElementById('signup-email').value;
+        const password = document.getElementById('signup-password').value;
+
+        const userData = {
+            name: `${fname} ${lname}`, // Combines first and last name for the 'name' field in Schema
+            email: email,
+            password: password
+        };
+
+        try {
+            // 2. Send POST request to your Express server
+            const response = await fetch('http://localhost:5000/signup', {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json' 
+                },
+                body: JSON.stringify(userData)
+            });
+
+            const result = await response.json();
+            
+            if (result.success) {
+                // 3. Show the professional success modal
+                document.getElementById('successModal').style.display = 'flex';
+                
+                // 4. Redirect after the 3s animation finishes
+                setTimeout(() => {
+                    window.location.href = "login.html";
+                }, 3000);
+            } else { 
+                // Show specific error (e.g., "User exists")
+                alert("Registration failed: " + result.message); 
+            }
+        } catch (error) { 
+            console.error("Fetch error:", error);
+            alert("Connection error: Make sure your server is running on port 5000."); 
+        }
+    });
+</script>
+</body>
+</html>

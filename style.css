@@ -1,0 +1,473 @@
+:root {
+    --gold: #d4af37;
+    --dark: #1a1a1a;
+    --coffee: #4b3621;
+    --cream: #f8f4f0;
+    --white: #ffffff;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: var(--cream);
+    color: var(--dark);
+    scroll-behavior: smooth;
+}
+
+/* Luxury Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 25px 10%;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    transition: 0.5s;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(15px);
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+.logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.logo span { color: var(--gold); }
+
+nav a {
+    text-decoration: none;
+    color: var(--dark);
+    margin-left: 30px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    transition: 0.3s;
+}
+
+nav a:hover { color: var(--gold); }
+
+.admin-btn {
+    background: var(--gold);
+    color: white !important;
+    padding: 8px 18px;
+    border-radius: 50px;
+    font-size: 0.8rem;
+}
+
+/* Hero Section */
+.hero {
+    height: 100vh;
+    background: url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=1961&auto=format&fit=crop') center/cover;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    color: white;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0,0,0,0.4);
+}
+
+.hero-content {
+    position: relative;
+    text-align: center;
+    max-width: 800px;
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--gold);
+}
+
+.hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 5rem;
+    line-height: 1.1;
+    margin: 20px 0;
+}
+
+.highlight { color: var(--gold); font-style: italic; }
+
+/* --- FEATURES & STATS (Warm Latte Look) --- */
+.features, .stats-section, .about-section {
+    background-color: #f4eee4; /* Warm Beige (Not white, not dark) */
+    color: #2D1E17;            /* Deep Coffee Brown for text */
+    padding: 80px 10%;
+    display: flex;
+    justify-content: space-around;
+    gap: 30px;
+    border-top: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Feature Cards on the Warm Background */
+.feature-card, .stat-box {
+    text-align: center;
+    background: #ffffff;      /* White cards on beige look very "Pretty" */
+    padding: 40px 25px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.03); /* Soft shadow */
+    transition: 0.3s ease;
+    flex: 1;
+}
+
+.feature-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(197, 160, 89, 0.2);
+}
+
+/* Text Colors for Visibility */
+.feature-card h3, .stat-box h3 {
+    color: #4b3621;           /* Espresso Brown */
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    margin-bottom: 10px;
+}
+
+.feature-card p, .stat-box p {
+    color: #6d4c41;           /* Lighter Coffee Brown */
+    font-weight: 500;
+    font-size: 0.95rem;
+}
+
+/* Quote Section - The Accent Section */
+.quote-section {
+    padding: 100px 20px;
+    text-align: center;
+    background: #fdfaf5;      /* Even lighter cream */
+}
+
+.quote-section h2 {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 3rem;
+    color: var(--gold);       /* Gold stays for the "Pretty" factor */
+}
+
+  
+
+/* Page Banner */
+.page-banner {
+    height: 40vh;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?q=80&w=1961&auto=format&fit=crop');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding-top: 80px;
+}
+
+.page-banner h1 { font-family: 'Playfair Display', serif; font-size: 3.5rem; }
+
+/* About Split Layout */
+.about-section { padding: 100px 8%; background: var(--white); }
+.about-container { display: flex; align-items: center; gap: 50px; }
+.about-image { flex: 1; }
+.about-image img { width: 100%; border-radius: 20px; box-shadow: 20px 20px 0px var(--gold); }
+.about-text { flex: 1; }
+.about-text h2 { font-family: 'Playfair Display', serif; font-size: 2.8rem; margin: 15px 0; }
+.sub-title { color: var(--gold); text-transform: uppercase; letter-spacing: 2px; font-weight: 600; font-size: 0.8rem; }
+.about-text p { margin-bottom: 20px; color: #555; }
+
+.about-features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
+.f-item { font-weight: 600; font-size: 0.9rem; color: var(--espresso); }
+
+
+/* STATS SECTION - Rich & Professional Colors */
+.stats-section {
+    display: flex;
+    justify-content: space-around;
+    padding: 70px 8%; 
+    background: #ebe4d8; /* Richer, darker cream/latté color */
+    color: #2D1E17;      /* Deep Espresso for maximum visibility */
+    text-align: center;
+    border-top: 2px solid var(--gold);
+    border-bottom: 2px solid var(--gold);
+}
+
+.stat-box h3 { 
+    font-size: 3.5rem; 
+    color: #4b3621;      /* Rich Coffee Brown for numbers */
+    font-family: 'Playfair Display', serif; 
+    font-weight: 700;
+}
+
+.stat-box p { 
+    font-size: 0.9rem; 
+    font-weight: 700;    /* Bold writing so it's easy to see */
+    color: #d4af37;      /* Gold for the labels */
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+
+/* --- BUTTON STYLES --- */
+.hero-btns {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* The Solid Gold Button (Order Now) */
+.btn-gold, .btn-main {
+    background-color: var(--gold);
+    color: white !important;
+    padding: 15px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-gold:hover, .btn-main:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(212, 175, 55, 0.3);
+    background-color: #b8952e; /* Slightly darker gold on hover */
+}
+
+/* The Outline Button (Explore More) */
+.btn-outline, .btn-sub {
+    background: transparent;
+    color: white !important;
+    padding: 13px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    display: inline-block;
+    border: 2px solid white;
+}
+
+.btn-outline:hover, .btn-sub:hover {
+    background-color: white;
+    color: var(--dark) !important;
+}
+/* --- CONTACT PAGE STYLES --- */
+.contact-container {
+    padding: 100px 10%;
+    background-color: #f4eee4; /* Warm Latte Background */
+}
+
+.contact-wrapper {
+    display: flex;
+    gap: 60px;
+    align-items: flex-start;
+}
+
+/* Left Side Info */
+.contact-info {
+    flex: 1;
+}
+
+.contact-info h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.8rem;
+    margin: 15px 0;
+    color: var(--espresso);
+}
+
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.info-icon {
+    font-size: 1.5rem;
+    background: var(--white);
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+.info-item h4 {
+    color: var(--gold);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+}
+
+/* Right Side Form */
+.contact-form-card {
+    flex: 1;
+    background: var(--white);
+    padding: 50px;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+}
+
+.input-group {
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--espresso);
+}
+
+.input-group input, 
+.input-group textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    font-family: 'Poppins', sans-serif;
+    outline: none;
+    transition: 0.3s;
+}
+
+.input-group input:focus, 
+.input-group textarea:focus {
+    border-color: var(--gold);
+}
+
+.gold-text { color: var(--gold); }
+
+/* Responsive Contact */
+@media (max-width: 992px) {
+    .contact-wrapper {
+        flex-direction: column;
+    }
+}
+/* --- MENU PAGE SPECIFIC --- */
+.menu-container {
+    padding: 60px 10%;
+    background-color: #f4eee4; /* Warm Latte Background */
+    min-height: 80vh;
+}
+
+.menu-filter {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.filter-btn {
+    background: transparent;
+    border: 1px solid #d4af37;
+    padding: 10px 25px;
+    margin: 5px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    color: #2D1E17;
+    transition: 0.3s;
+}
+
+.filter-btn.active, .filter-btn:hover {
+    background: #d4af37;
+    color: white;
+}
+
+/* Menu Grid */
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 30px;
+}
+
+.menu-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+    transition: 0.4s;
+}
+
+.menu-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.menu-img {
+    height: 200px;
+    background-size: cover;
+    background-position: center;
+}
+
+.menu-info {
+    padding: 20px;
+}
+
+.menu-info h3 {
+    font-family: 'Playfair Display', serif;
+    color: #2D1E17;
+    margin-bottom: 5px;
+}
+
+.category {
+    font-size: 0.75rem;
+    color: #d4af37;
+    letter-spacing: 1px;
+    font-weight: 600;
+}
+
+.menu-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 15px;
+}
+
+.price {
+    font-weight: 600;
+    font-size: 1.2rem;
+    color: #2D1E17;
+}
+
+.add-btn {
+    background: #2D1E17;
+    color: white;
+    border: none;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: 0.3s;
+}
+
+.add-btn:hover {
+    background: #d4af37;
+    transform: scale(1.1);
+}
+
+
+/* SLIM FOOTER (Updated to be narrow) */
+footer {
+    background: #1a1a1a;
+    color: white;
+    text-align: center;
+    padding: 25px 0; /* Reduced from 50px to 25px */
+    font-size: 0.85rem;
+    border-top: 1px solid #333;
+}
+
+/* Responsive for Mobile */
+@media (max-width: 768px) {
+    .about-container { flex-direction: column; }
+    .stats-section { flex-wrap: wrap; gap: 30px; }
+    .features { flex-direction: column; }
+}

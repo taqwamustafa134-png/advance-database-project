@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Morning Brew</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
+</head>
+<body>
+
+    <header class="navbar">
+        <div class="logo">Morning <span>Brew</span></div>
+        <nav>
+            <a href="home.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="menu.html">Menu</a>
+            <a href="contact.html">Contact</a>
+            <a href="cart.html" class="cart-btn">Cart <span id="cart-count">0</span></a>
+           <a href="admin.html">Admin</a>
+        </nav>
+    </header>
+
+    <section class="page-banner">
+        <div class="banner-content" data-aos="fade-down">
+            <h1>Get In <span class="highlight">Touch</span></h1>
+            <p>We'd love to hear from you. Drop us a message!</p>
+        </div>
+    </section>
+
+    <section class="contact-container">
+        <div class="contact-wrapper">
+            
+            <div class="contact-info" data-aos="fade-right">
+                <span class="sub-title">Contact Details</span>
+                <h2>Visit Our <span class="gold-text">Coffee House</span></h2>
+                <p>Have a question about our beans? Or just want to say hi? Our team is here for you.</p>
+                
+                <div class="info-item">
+                    <div class="info-icon">📍</div>
+                    <div>
+                        <h4>Location</h4>
+                        <p>123 Brew Street, Coffee City, CA</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">📞</div>
+                    <div>
+                        <h4>Phone</h4>
+                        <p>+1 (555) 123-4567</p>
+                    </div>
+                </div>
+
+                <div class="info-item">
+                    <div class="info-icon">⏰</div>
+                    <div>
+                        <h4>Opening Hours</h4>
+                        <p>Mon - Fri: 7:00 AM - 8:00 PM</p>
+                        <p>Sat - Sun: 8:00 AM - 6:00 PM</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contact-form-card" data-aos="fade-left">
+                
+                <div id="success-message" style="display: none; text-align: center; padding: 20px;">
+                    <div style="font-size: 4rem; margin-bottom: 15px;">☕</div>
+                    <h3 style="font-family: 'Playfair Display', serif; color: #4b3621; font-size: 2rem;">Message Sent!</h3>
+                    <p style="color: #6d4c41; margin-bottom: 25px;">Your message is stored in our database. We'll get back to you shortly.</p>
+                    <button onclick="resetForm()" class="btn-gold" style="border:none; cursor:pointer; padding: 10px 25px; border-radius: 5px; background: #d4af37; color: white;">Send Another</button>
+                </div>
+
+                <form id="contact-form" onsubmit="handleContactSubmit(event)">
+                    <div class="input-group">
+                        <label>Full Name</label>
+                        <input type="text" id="name" placeholder="John Doe" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Email Address</label>
+                        <input type="email" id="email" placeholder="john@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Subject</label>
+                        <input type="text" id="subject" placeholder="Order Inquiry / Feedback" required>
+                    </div>
+                    <div class="input-group">
+                        <label>Message</label>
+                        <textarea id="message" rows="5" placeholder="Your message here..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn-gold" style="width: 100%; border:none; cursor:pointer; padding: 15px; border-radius: 5px; background: #d4af37; color: white; font-weight: 600;">Send Message</button>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <footer class="slim-footer">
+        <div class="footer-container">
+            <p>&copy; 2025 <span class="gold-text">Morning Brew</span>. Shop & Sip ☕</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Check if Admin is logged in to show the Admin Link
+        const userEmail = localStorage.getItem("userEmail");
+        if (userEmail === "admin@coffee.com") {
+            const adminBtn = document.getElementById("admin-nav-item");
+            if(adminBtn) adminBtn.style.display = "inline-block";
+        }
+
+        // Cart Count display
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        document.getElementById('cart-count').innerText = cart.length;
+
+        async function handleContactSubmit(event) {
+            event.preventDefault(); 
+
+            // 1. Collect data including the new 'subject' field
+            const formData = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                subject: document.getElementById('subject').value,
+                message: document.getElementById('message').value
+            };
+
+            try {
+                // 2. POST to the Express /contact route
+                const response = await fetch('http://localhost:5000/contact', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(formData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    // 3. Toggle visibility to show success card
+                    document.getElementById('contact-form').style.display = 'none';
+                    document.getElementById('success-message').style.display = 'block';
+                } else {
+                    alert("Submission failed: " + result.message);
+                }
+            } catch (error) {
+                console.error("Connection error:", error);
+                alert("Server error. Is your local backend running on port 5000?");
+            }
+        }
+
+        function resetForm() {
+            document.getElementById('contact-form').reset();
+            document.getElementById('contact-form').style.display = 'block';
+            document.getElementById('success-message').style.display = 'none';
+        }
+    </script>
+</body>
+</html>
